@@ -1,54 +1,65 @@
-# AdOps HQ | Đặc tả sản phẩm SaaS quản lý marketing và quảng cáo
+# AdOps HQ
+**AI Workforce for Marketing & E-commerce** · Đặc tả 0.2 · 21/12/2026 · Chờ duyệt trước khi lập trình
 
-**Bản 0.1 · 21/12/2026 · Chờ chủ sản phẩm duyệt**  
-AdOps HQ (Advertising Operations Headquarters) là thương hiệu đề xuất của nhà cung cấp, chưa tra cứu nhãn hiệu hoặc tên miền. Cần xác minh trước khi công bố. PosCake là khách hàng tiềm năng đầu tiên. Chưa có xác nhận về hợp đồng, quyền dùng dữ liệu, nhu cầu, ngân sách hoặc cam kết dịch vụ của họ. Tài liệu này đề xuất phạm vi thương mại và điều kiện vận hành thật. Kho này chỉ chứa đặc tả để duyệt trước khi triển khai.
+AdOps HQ giúp đội marketing biết **tiền quảng cáo đang đi đâu, đơn nào đã ghi nhận, ai cần làm gì tiếp theo và kết quả sau xử lý**. Chủ doanh nghiệp đặt mục tiêu và duyệt ngoại lệ. Nhân viên có một nơi để chuẩn bị chiến dịch, kiểm tra số liệu, xin hỗ trợ và bàn giao ca.
 
-## Quyết định sản phẩm
+Ví dụ, một chiến dịch đã chi 1,2 triệu đồng mà chưa có đơn khớp. Nếu dữ liệu POS trễ, hệ thống chỉ báo nguồn trễ. Khi dữ liệu đã đủ và qua thời gian chờ, nhân viên nhận danh sách cần kiểm tra, có thể yêu cầu hỗ trợ tracking, gửi đề xuất cho trưởng nhóm và hẹn đo lại. Mỗi bước có người phụ trách và bằng chứng.
 
-Bán cho doanh nghiệp có nhiều shop, đội marketing và người chịu trách nhiệm duyệt chi. Người mua có thể là chủ doanh nghiệp hoặc giám đốc vận hành. Người dùng hàng ngày là chủ doanh nghiệp, trưởng nhóm và nhân viên phụ trách chiến dịch.
+> Kho này chỉ chứa tài liệu. Chưa có ứng dụng sản xuất, kết nối khách hàng hoặc quyền chi tiền. AdOps HQ là tên đề xuất, chưa kiểm tra nhãn hiệu và tên miền. PosCake là khách hàng tiềm năng, chưa xác nhận hợp đồng hay quyền dữ liệu.
 
-**Lời hứa của bản thương mại đầu tiên** — Mỗi sáng, người quản lý mở một báo cáo đã đối soát, thấy khoản chi cần giải thích, giao người xử lý và theo dõi đến lúc có kết quả. Mọi nhận định đều truy về được số liệu, thời điểm cập nhật và người chịu trách nhiệm.
+## Nên đọc gì trước?
 
-Điểm cần kiểm chứng với PosCake là họ có sẵn sàng trả tiền để giảm thời gian tổng hợp, rà soát và đôn đốc xử lý so với CMS hiện tại hay không. Nếu vấn đề chính là dữ liệu nhập trễ, ưu tiên xử lý khâu nhập trước khi đầu tư thêm AI.
+1. **Chủ sản phẩm** đọc [mục tiêu](docs/00-product-vision.md), [một ca chạy ads](docs/16-media-buyer.md) và [các mốc phát hành](docs/14-roadmap.md).
+2. **Đội marketing** diễn tập tình huống trong [bàn làm việc Ads](docs/16-media-buyer.md), [tự động hóa](docs/08-automation.md) và [sản xuất nội dung](docs/11-creative-studio.md).
+3. **Kỹ thuật và QA** đọc [kiến trúc](docs/02-engineering.md), [dữ liệu](docs/10-integrations.md), [quyền AI](docs/15-ai-governance.md) và bảng nghiệm thu ở cuối từng phần.
+4. **Kinh doanh** dùng [phiếu khảo sát](docs/04-poscake.md) để chốt vấn đề, mức dữ liệu và tiêu chí mà khách sẵn sàng trả tiền.
+5. **Đối chiếu với demo** đọc [phân tích video](docs/17-video-analysis.md) và [cách nối dữ liệu, tính và đánh giá](docs/18-measurement.md).
 
-### Đọc theo vai trò
+## Ranh giới phát hành
 
-| Tài liệu | Ai cần đọc | Quyết định cần đưa ra |
+| Mốc | Khách hàng nhận được | Điều kiện |
 |---|---|---|
-| [01 · Nghiệp vụ và trải nghiệm](docs/01-product.md) | Chủ sản phẩm, vận hành, thiết kế | Công việc nào khách hàng sẽ mua, ai được làm gì, nghiệm thu ra sao |
-| [02 · Kiến trúc và tích hợp](docs/02-engineering.md) | Kỹ thuật, dữ liệu, kiểm thử | Cách cô lập doanh nghiệp, tính số liệu, dùng Ant Design, TanStack Query và Router, kiểm soát AI |
-| [03 · Bán hàng và vận hành](docs/03-launch.md) | Kinh doanh, quản trị, kỹ thuật | Khảo sát PosCake, báo giá, bàn giao, trực sự cố, ngừng dịch vụ |
-| [04 · Phiếu trao đổi với PosCake](docs/04-poscake.md) | Khách hàng và người phụ trách triển khai | Điền nhu cầu và phạm vi trước khi ký. Có thể tách riêng để gửi sau khi duyệt |
+| R1 · Điều hành theo ngày | SaaS nhiều doanh nghiệp, CMS hoặc tệp chuẩn, đối soát, ca làm việc, cảnh báo, giao việc, hỏi đáp có nguồn, hạn mức và nhật ký | Người thực hiện thay đổi quảng cáo ở nền tảng gốc. Duyệt trong R1 chỉ tạo việc nội bộ |
+| R2 · Theo dõi trong ngày | Kết nối quảng cáo chỉ đọc, theo dõi tiến độ chi, so sánh cùng giờ, phân tích mẫu quảng cáo, tạo bản nháp | Quyền API, dữ liệu đủ chi tiết, độ trễ và đối soát đạt yêu cầu |
+| R3 · Thực thi có kiểm soát | Thử từng quyền ghi với phạm vi, hạn mức, phê duyệt và xác minh sau thực thi | Mỗi loại hành động cần nghiệm thu riêng. Mặc định tắt |
+| Mở rộng | Dịch vụ sales, vận đơn, tài chính, xuất bản landing page | Khảo sát nhu cầu và lập đặc tả riêng trước khi cam kết |
 
-## Phạm vi để bán
+R1 chỉ phân tích đến mức nguồn chứng minh được. Một báo cáo theo người/ngày không đủ để xác định chiến dịch nào kém. Các ví dụ số, giá và mức dịch vụ trong tài liệu là giả định để kiểm thử hoặc thảo luận.
 
-| Phần | Bao gồm trong lần phát hành thương mại đầu | Để hợp đồng hoặc phiên bản sau |
+## Danh mục đặc tả
+
+| Tài liệu | Đầu ra cần duyệt |
+|---|---|
+| [00 · Tầm nhìn](docs/00-product-vision.md) | Khách hàng, giá trị, thước đo và giới hạn |
+| [01 · Sản phẩm](docs/01-product.md) | Vai trò, chỉ số, luồng công việc, U01–U08 |
+| [02 · Kiến trúc](docs/02-engineering.md) | React, Vite, Ant Design, TanStack Query và Router, Rust, PostgreSQL |
+| [03 · Triển khai và vận hành](docs/03-launch.md) | Hạ tầng, trực sự cố, phục hồi, bàn giao |
+| [04 · Khảo sát PosCake](docs/04-poscake.md) | Phiếu điền cùng người mua và nhân viên chạy ads |
+| [05 · Thị trường](docs/05-market-research.md) | Sản phẩm tham khảo, giả thuyết và cách kiểm chứng |
+| [06 · Đội ngũ AI](docs/06-ai-workforce.md) | Vai trò, quyền, trách nhiệm và bàn giao |
+| [07 · Bộ điều phối](docs/07-agent-engine.md) | Hợp đồng công cụ, trạng thái, lỗi và đánh giá |
+| [08 · Tự động hóa](docs/08-automation.md) | Quy tắc, ngưỡng, chống trùng, xử lý ngoại lệ |
+| [09 · Kiến thức và bộ nhớ](docs/09-knowledge-memory.md) | Nguồn, phiên bản, truy xuất và xóa |
+| [10 · Tích hợp](docs/10-integrations.md) | Mẫu dữ liệu, đối soát, CMS, Meta, TikTok, Google |
+| [11 · Creative Studio](docs/11-creative-studio.md) | Brief, sản xuất, phê duyệt và đo thử nghiệm |
+| [12 · Thương mại SaaS](docs/12-saas-business.md) | Gói, quyền sử dụng, giá thành, thanh toán |
+| [13 · UI/UX](docs/13-ui-ux.md) | Màn hình, điều hướng, dữ liệu và tương tác |
+| [14 · Lộ trình](docs/14-roadmap.md) | Công việc, phụ thuộc, kiểm thử, quyết định phát hành |
+| [15 · Quản trị AI](docs/15-ai-governance.md) | Chính sách, hạn mức, chặn sự cố |
+| [16 · Hỗ trợ nhân viên chạy ads](docs/16-media-buyer.md) | Checklist trước chạy, trong ca, xử lý và bàn giao |
+| [17 · Phân tích video](docs/17-video-analysis.md) | Điều quan sát được, phép tính kiểm chứng và phần làm thêm |
+| [18 · Đo lường](docs/18-measurement.md) | Liên kết click đến POS, tính hiệu quả, cân đối chi phí, đánh giá sau thay đổi |
+
+## Quyết định đang chờ chủ sản phẩm
+
+| Mã | Đề xuất | Cần xác nhận |
 |---|---|---|
-| Nền tảng | Tạo doanh nghiệp, nhiều shop, mời thành viên, tách dữ liệu, quyền, hạn mức, nhật ký, xuất và chấm dứt dịch vụ | Tên miền riêng, SSO doanh nghiệp, cài đặt máy chủ riêng |
-| Dữ liệu | Một bộ kết nối CMS có cấp quyền cho mỗi triển khai đã thỏa thuận, nhập tệp chuẩn có kiểm tra, đối soát theo ngày, quản lý dữ liệu thiếu | Meta trực tiếp, TikTok, hệ ERP tùy biến, số liệu theo phút |
-| Điều hành | Báo cáo, cảnh báo, hỏi đáp tiếng Việt có dẫn số liệu, lịch tự chạy, giao việc, duyệt và theo dõi kết quả, thông báo trong ứng dụng | Tự điều chỉnh ngân sách, tự lên đơn, xuất bản web, studio ảnh và video |
-| Thương mại | Đơn đặt dịch vụ, kích hoạt gói và theo dõi sử dụng, hóa đơn và thu tiền qua quy trình kế toán thủ công | Thanh toán trực tuyến tự động, đại lý bán lại |
+| D1 | Dịch vụ chung, tách quyền từng doanh nghiệp và shop | Có khách yêu cầu cài riêng không? |
+| D2 | R1 báo cáo theo ngày, quyền ghi quảng cáo đóng | Khách có cần Meta trong ngày ngay từ hợp đồng đầu? |
+| D3 | React + Vite + TypeScript, Ant Design, TanStack Query, TanStack Router, Rust + Axum | Chốt TanStack Router cho điều hướng |
+| D4 | Phí triển khai, thuê bao và hạn mức AI | Đơn vị tính phí, hỗ trợ, giới hạn |
+| D5 | Bộ kết nối CMS tách khỏi lõi | Khách cấp được trường nào và ở mức nào? |
+| D6 | Trưởng nhóm duyệt giao việc, nhân viên nhận và giải trình | Phạm vi ủy quyền và lịch trực |
+| D7 | Mô hình AI chỉ nhận ngữ cảnh được phép | Nhà cung cấp, vùng xử lý, thời hạn lưu, trần chi |
 
-Chỉ bán phân tích theo chiến dịch khi chứng minh được liên kết giữa chi phí và đơn. Nếu khách chỉ có chi phí theo nhân viên, hợp đồng phải ghi đúng mức chi tiết đó. Với khách chưa dùng CMS tương thích, đánh giá riêng chi phí tích hợp hoặc thỏa thuận nhập tệp.
-
-## Tham khảo thị trường
-
-Theo mô tả của chính nhà cung cấp, chưa kiểm thử độc lập hoặc đối chiếu giá.
-
-- [Triple Whale Moby](https://www.triplewhale.com/moby-ai) kết hợp dữ liệu kinh doanh và trợ lý thương mại điện tử. AdOps HQ cần chuẩn hóa nguồn trước khi AI trả lời.
-- [Madgicx](https://madgicx.com/ai-marketer) cho phép người dùng chọn cách phê duyệt đề xuất quảng cáo. AdOps HQ ưu tiên duyệt công việc nội bộ có bằng chứng.
-- [Relevance AI Workforces](https://relevanceai.com/docs/get-started/core-concepts/workforces) tổ chức nhiều trợ lý phối hợp. Bản đầu dùng một bộ điều phối và các công cụ có quyền hạn rõ để dễ kiểm tra chi phí.
-
-## Các quyết định cần review
-
-| Mã | Đề xuất của nhóm sản phẩm | Nếu thay đổi |
-|---|---|---|
-| D1 | Một dịch vụ chung, mỗi doanh nghiệp là một vùng dữ liệu độc lập, một người có thể tham gia nhiều doanh nghiệp | Cài riêng cần dự toán vận hành và nâng cấp riêng |
-| D2 | Chi phí và doanh thu theo ngày, tự động đến mức giao việc nội bộ đã được cấp quyền | Thay đổi quảng cáo thật cần tích hợp, hạn mức và nghiệm thu riêng |
-| D3 | React + Vite + TypeScript, Ant Design, TanStack Query và TanStack Router, API Rust | “Router quyern” được hiểu là TanStack Router. Nếu chọn React Router cần sửa phần điều hướng và tải dữ liệu |
-| D4 | Phí triển khai một lần + thuê bao theo doanh nghiệp, giới hạn shop và mức dùng AI | Chưa công bố giá trước khi có khối lượng và chi phí phục vụ |
-| D5 | PosCake là ứng viên đầu tiên. Bộ kết nối CMS được đóng gói riêng | Nếu chưa có quyền hoặc khách không ký, tiếp tục lõi SaaS với dữ liệu tổng hợp tự tạo |
-
-**Trạng thái duyệt** — Chủ sản phẩm ______ · Ngày ______ · Quyết định D1–D5 ______ · Phần cần sửa ______
-
-Việc duyệt tài liệu nội bộ và việc khách hàng cho phép kết nối dữ liệu là hai quyết định riêng.
+Ghi quyết định theo mã, người duyệt, ngày, lựa chọn và lý do trong biên bản review. Khi các tài liệu xung đột, áp dụng giới hạn quyền chặt hơn và đưa điểm khác biệt ra duyệt. Việc duyệt sản phẩm không cấp quyền truy cập dữ liệu của bất kỳ doanh nghiệp nào.
