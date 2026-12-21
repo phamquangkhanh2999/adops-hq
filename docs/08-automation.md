@@ -13,9 +13,12 @@ Các số dưới đây là dữ liệu giả định để viết test. Khách 
 | A02 · Chi chưa có doanh thu R1 | Chi ≥ 500.000 VND, doanh thu bằng 0, đủ dữ liệu và hết chờ | Kiểm tra đơn chưa gắn mã trước. Có mơ hồ thì tạo việc đối soát, không quy lỗi camp |
 | A03 · Tỷ lệ cao R1 | Doanh thu dương, chi đạt sàn đã cấu hình, chi × 100 > ngưỡng × doanh thu | Nêu mức vượt theo điểm phần trăm và số nền. Đúng ngưỡng thì không cảnh báo |
 | A04 · Việc trễ R1 | Chưa đóng và qua hạn | Báo người nhận một lần, sau thời gian leo thang báo trưởng ca. Không lặp sau mỗi lần quét |
-| A05 · Đổi số R1 | Snapshot mới làm thay đổi kết luận | Hết hiệu lực phiếu chưa duyệt, giữ lịch sử phiếu đã duyệt, báo người đang làm |
+| A05 · Đổi số R1 | Snapshot làm căn cứ đã bị thay thế | Hết hiệu lực phiếu chưa duyệt, giữ lịch sử phiếu đã duyệt, báo người đang làm |
 | A06 · Chi nhanh R2 | Mức kỳ vọng > 0, chi vượt 15% so với tiến độ hai khoảng hoàn tất liên tiếp | Cần kế hoạch theo giờ, loại ngân sách đúng, đủ nguồn. Chỉ đề xuất kiểm tra |
 | A07 · Giảm hiệu quả nội dung R2 | CTR liên kết giảm ít nhất 20% tương đối, tần suất tăng, hai kỳ đủ mẫu cùng phân đoạn | Soạn brief thử nghiệm, ghi rõ giả thuyết và khả năng nhiễu |
+| A08 · Trần chi R1/R2 | Nguồn chi và hạn mức đã xác minh cùng kỳ, phạm vi và loại tiền. Chi bằng trần thì báo đã chạm, lớn hơn thì báo vượt | Độc lập với POS và thời gian chờ đơn. R1 xét ngày đã chốt, R2 chỉ xét trong ngày khi nguồn chi đủ mới. Không tự thay ngân sách |
+
+Nếu trần chưa thiết lập, bỏ qua A08 và báo thiếu cấu hình trong thiết lập. Không hiểu giá trị thiếu là trần 0. Trần 0 đã được duyệt có nghĩa cấm chi, chỉ báo khi có chi dương. Khi từ chạm chuyển sang vượt, cập nhật mức nghiêm trọng trong cùng chuỗi. Không dùng số chi tổng cấp người để so một shop.
 
 ## Chu kỳ mẫu theo giờ địa phương
 

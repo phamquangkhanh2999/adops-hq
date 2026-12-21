@@ -13,6 +13,8 @@
 
 Trong R1 có thể kết hợp đơn từ API CMS và chi từ CSV. Một lần nhập tệp không chứng minh nguồn đã đầy đủ. Cần danh sách shop, người hoặc tài khoản dự kiến và xác nhận đã chốt. Thiếu trường phải ghi nhận mức chi tiết khả dụng.
 
+Khi nguồn có nhiều trường chi, người đối soát phải duyệt trường chính và phạm vi. Áp dụng [D9 và quy trình công bố lô](20-data-decisions.md) trước khi nhập thật.
+
 ## 2. Mẫu trao đổi R1
 
 CSV UTF-8 có hàng tiêu đề, dấu phẩy, dấu chấm thập phân, ID là chuỗi giữ số 0 đầu, ngày ISO, thời điểm có độ lệch múi giờ. Dùng số nguyên VND trong ví dụ. Hệ thống nhập dùng decimal chính xác, cấm số âm trừ loại điều chỉnh được phê duyệt riêng. Dữ liệu giả lập, không có thông tin người mua.
@@ -69,6 +71,7 @@ Sổ đăng ký mỗi adapter phải ghi ngày xác minh, tài liệu chính th�
 - Trang trùng, đảo thứ tự, con trỏ lặp, khóa trùng khác nội dung và trang cuối bị mất không được gây tăng tổng. Không công bố kỳ chưa hoàn tất.
 - Tài khoản đổi múi giờ, thêm loại tiền hoặc mất trường bắt buộc phải dừng phần ảnh hưởng. Phần còn lại có thể công bố kèm phạm vi thiếu.
 - Ngắt kết nối khi đang tải phải thu hồi lease, chặn công bố lô và chặn lần chạy sau. Lưu lịch sử xử lý theo chính sách hợp đồng.
+
 ## 6. Người quản trị liên kết hệ thống như thế nào?
 
 Đây là luồng thiết kế trong AdOps HQ. Trước khi triển khai từng nhà cung cấp, xác minh lại cơ chế cấp quyền của phiên bản API đang dùng.

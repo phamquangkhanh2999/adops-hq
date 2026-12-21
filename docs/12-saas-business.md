@@ -44,3 +44,9 @@ Chờ hợp đồng → chờ thiết lập → hoạt động → gia hạn ho�
 4. Khi chấm dứt, thực hiện checklist ở [03](03-launch.md), xác nhận ngừng tính phí và lưu biên nhận. Tách chứng từ cần lưu khỏi dữ liệu phân tích hết hạn.
 
 **Nghiệm thu** — Hai yêu cầu giữ cùng lúc không vượt trần. Gửi lại cùng sự kiện không ghi chi lần hai. Đổi gói không sửa kỳ đã chốt. Người chỉ quản lý quảng cáo không sửa gói. Doanh nghiệp hết quota vẫn đọc báo cáo và xuất theo hợp đồng.
+
+## 5. Chốt kỳ có khoản đang giữ
+
+Tiền đang giữ làm giảm khả năng nhận thêm việc nhưng chưa phải chi phí thực tế hoặc khoản phải thu. Hạn mức trong gói cũng không phải chi phí cộng thêm vào hóa đơn thuê bao. Phiếu sử dụng hiển thị riêng đã dùng, đang giữ, còn có thể dùng và chi ngoài gói đã được phê duyệt. Cảnh báo mức dùng dựa trên chi đã xác nhận. Nếu bị chặn do khoản giữ thì nêu lý do riêng.
+
+Một lượt bắt đầu trước nửa đêm và kết thúc sau khi đổi kỳ vẫn gắn với kỳ và bảng giá khi tạo khoản giữ. Giữ số dư chưa đối soát ở kỳ cũ. Nếu quá hạn đối soát, tạo việc cho kế toán, không tự đặt chi phí bằng 0 hoặc ghi thành phí đủ trần. Kỳ đã khóa nhận chứng từ điều chỉnh có tham chiếu khi có số xác nhận. Một request gửi lại không phát sinh dòng phí mới. Khi khách không đồng ý vượt gói, hệ thống ngừng nhận lượt phát sinh chi thay vì tự tính phí.

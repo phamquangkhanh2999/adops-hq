@@ -1,11 +1,17 @@
 # AdOps HQ
-**AI Workforce for Marketing & E-commerce** · Đặc tả 0.2 · 21/12/2026 · Chờ duyệt trước khi lập trình
+**AI Workforce for Marketing & E-commerce** · Đặc tả 0.3 · 21/12/2026 · Chờ duyệt trước khi lập trình
 
 AdOps HQ giúp đội marketing biết **tiền quảng cáo đang đi đâu, đơn nào đã ghi nhận, ai cần làm gì tiếp theo và kết quả sau xử lý**. Chủ doanh nghiệp đặt mục tiêu và duyệt ngoại lệ. Nhân viên có một nơi để chuẩn bị chiến dịch, kiểm tra số liệu, xin hỗ trợ và bàn giao ca.
 
-Ví dụ, một chiến dịch đã chi 1,2 triệu đồng mà chưa có đơn khớp. Nếu dữ liệu POS trễ, hệ thống chỉ báo nguồn trễ. Khi dữ liệu đã đủ và qua thời gian chờ, nhân viên nhận danh sách cần kiểm tra, có thể yêu cầu hỗ trợ tracking, gửi đề xuất cho trưởng nhóm và hẹn đo lại. Mỗi bước có người phụ trách và bằng chứng.
+Ví dụ, một chiến dịch đã chi 1,2 triệu đồng mà chưa có đơn khớp. Nếu dữ liệu POS trễ, hệ thống báo nguồn trễ và vẫn kiểm tra trần chi nếu số chi đã được xác nhận. Khi dữ liệu đã đủ và qua thời gian chờ, nhân viên nhận danh sách cần kiểm tra, có thể yêu cầu hỗ trợ tracking, gửi đề xuất cho trưởng nhóm và hẹn đo lại. Mỗi bước có người phụ trách và bằng chứng.
 
 > Kho này chỉ chứa tài liệu. Chưa có ứng dụng sản xuất, kết nối khách hàng hoặc quyền chi tiền. AdOps HQ là tên đề xuất, chưa kiểm tra nhãn hiệu và tên miền. PosCake là khách hàng tiềm năng, chưa xác nhận hợp đồng hay quyền dữ liệu.
+
+## Review bản 0.3
+
+Đọc [biên bản rà soát và kịch bản nghiệm thu](docs/21-release-review.md) trước. Bản này bổ sung cách xử lý khi một nhân viên chạy nhiều shop, hai người cùng duyệt, POS cập nhật trễ hoặc khách chưa cho phép dùng AI.
+
+**Phạm vi đề xuất để bắt đầu** — Chốt D1–D3 và D6. Làm trọn luồng nhập tệp → đối soát → cảnh báo → giao việc → bàn giao và kiểm tra lại. Chỉ dùng dữ liệu giả lập trước khi khách duyệt quyền và hợp đồng nguồn. Các quyết định còn lại có mốc cụ thể trong tài liệu 21.
 
 ## Nên đọc gì trước?
 
@@ -49,6 +55,9 @@ R1 chỉ phân tích đến mức nguồn chứng minh được. Một báo cáo
 | [16 · Hỗ trợ nhân viên chạy ads](docs/16-media-buyer.md) | Checklist trước chạy, trong ca, xử lý và bàn giao |
 | [17 · Phân tích video](docs/17-video-analysis.md) | Điều quan sát được, phép tính kiểm chứng và phần làm thêm |
 | [18 · Đo lường](docs/18-measurement.md) | Liên kết click đến POS, tính hiệu quả, cân đối chi phí, đánh giá sau thay đổi |
+| [19 · Tài khoản và dữ liệu](docs/19-access-lifecycle.md) | Lời mời, khôi phục, quyền theo shop, tệp và thu hồi |
+| [20 · Chốt số và giao dịch](docs/20-data-decisions.md) | Phân bổ, lô thay thế, phiên bản và xử lý đồng thời |
+| [21 · Biên bản review](docs/21-release-review.md) | Điểm chặn, cổng quyết định, kiểm thử xuyên suốt và ngày mở dịch vụ |
 
 ## Quyết định đang chờ chủ sản phẩm
 
@@ -61,5 +70,8 @@ R1 chỉ phân tích đến mức nguồn chứng minh được. Một báo cáo
 | D5 | Bộ kết nối CMS tách khỏi lõi | Khách cấp được trường nào và ở mức nào? |
 | D6 | Trưởng nhóm duyệt giao việc, nhân viên nhận và giải trình | Phạm vi ủy quyền và lịch trực |
 | D7 | Mô hình AI chỉ nhận ngữ cảnh được phép | Nhà cung cấp, vùng xử lý, thời hạn lưu, trần chi |
+| D8 | Tài khoản, phục hồi, lưu trữ, xuất và thu hồi | Người quản trị, hạn phiên, vòng đời tệp, dữ liệu và backup |
+| D9 | Đối chiếu theo cùng phạm vi, thời gian và trường chi chuẩn | Báo cáo đối chứng, tiền tệ, phí, nguồn chi và mức phân bổ |
+| D10 | Triển khai theo shop, có người trực và phương án quay lui | Tải, SLO, thời gian phản hồi, đầu mối, điều kiện ký |
 
 Ghi quyết định theo mã, người duyệt, ngày, lựa chọn và lý do trong biên bản review. Khi các tài liệu xung đột, áp dụng giới hạn quyền chặt hơn và đưa điểm khác biệt ra duyệt. Việc duyệt sản phẩm không cấp quyền truy cập dữ liệu của bất kỳ doanh nghiệp nào.

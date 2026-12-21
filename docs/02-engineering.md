@@ -12,7 +12,7 @@
 | API | Rust + Axum + Tokio, SQLx, OpenAPI | Một ứng dụng chia module identity, tenants, integrations, reporting, decisions, tasks, assistant, billing, audit |
 | Worker | Cùng mã Rust, tiến trình riêng | Đồng bộ, lập báo cáo, tính lại kỳ, lịch, xuất tệp và AI. Không giữ kết nối HTTP trong lúc chờ việc dài |
 | PostgreSQL | Giao dịch, báo cáo phiên bản, quyền, hàng đợi và outbox | Bắt đầu với khóa hàng và thời hạn nhận việc. Chỉ thêm Redis nếu số đo tải cho thấy cần |
-| Kho tệp riêng tư | Tệp nhập, báo cáo xuất và bản sao lưu | Mã hóa, kiểm tra quyền mỗi lần cấp liên kết ngắn hạn, thời hạn xóa theo hợp đồng |
+| Kho tệp riêng tư | Tệp nhập, báo cáo xuất và bản sao lưu | Mã hóa, kiểm tra quyền khi tải qua API, thời hạn xóa theo hợp đồng |
 | Nhà cung cấp AI | Tóm tắt dữ liệu đã giới hạn | Một nhà cung cấp được duyệt ban đầu, giao diện thay thế độc lập. Chưa cần cơ sở dữ liệu vector |
 
 **Luồng đọc** — Trình duyệt → API → xác minh phiên, thành viên và phạm vi shop → báo cáo đã chốt phiên bản → kết quả kèm nguồn và thời điểm cập nhật. Khi mở trang không gọi đồng bộ toàn bộ dữ liệu từ CMS.
@@ -24,7 +24,7 @@
 | Công nghệ | Quy ước triển khai |
 |---|---|
 | Ant Design | [ConfigProvider](https://ant.design/components/config-provider/) cho tiếng Việt, theme, token màu, khoảng cách và cách hiển thị lỗi. Layout/Menu cho điều hướng, Table phân trang máy chủ, Form cho nhập liệu, Drawer xem chứng cứ, Modal xác nhận, Result/Empty/Skeleton cho trạng thái |
-| TanStack Router | Route theo tệp, layout đã đăng nhập và layout theo doanh nghiệp. [Kiểm tra search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params) cho ngày, shop, nhóm, sắp xếp, trang. Không đưa token, nội dung chat, tên cá nhân hoặc dữ liệu đơn thô vào URL |
+| TanStack Router | Route theo tệp, layout đã đăng nhập và layout theo doanh nghiệp. [Kiểm tra search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params) cho ngày, shop, nhóm, sắp xếp và số dòng. Cursor thuộc trạng thái điều hướng của bảng. Không đưa token, nội dung chat, tên cá nhân hoặc dữ liệu đơn thô vào URL |
 | TanStack Query | Nguồn trạng thái máy chủ ở client. [Query key](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys) chứa phạm vi quyền và toàn bộ điều kiện ảnh hưởng kết quả. Sau mutation làm mới đúng danh sách, chi tiết, số đếm và báo cáo bị ảnh hưởng |
 | Phối hợp Router và Query | Truyền QueryClient qua router context. [Loader dùng chung query options với màn hình](https://tanstack.com/router/latest/docs/framework/react/guide/external-data-loading). Tải trước khi có ý định điều hướng, tránh hai lần gọi cho cùng bộ lọc. Cấu hình preload stale time của router bằng 0 để Query quyết định độ mới |
 
@@ -35,7 +35,7 @@ Ví dụ khóa bộ nhớ đệm
 ```ts
 ['report', orgId, memberId, permissionVersion, {
   shopIds: sortedShopIds, from, to, timeZone, source, groupBy,
-  filters, sort, page, pageSize, snapshotId
+  filters, sort, cursor, pageSize, snapshotId
 }]
 ```
 
@@ -55,7 +55,7 @@ Mỗi giao dịch xác nhận thành viên trước khi đặt ngữ cảnh doan
 |---|---|
 | organizations, memberships, shop_grants, shops | Thành viên duy nhất theo org và user. Mã shop nguồn duy nhất trong từng kết nối |
 | connections, sync_runs, import_batches, mapping_versions | Lưu con trỏ, múi giờ, nguồn, checksum, số dòng nhận và loại, thời điểm thành công gần nhất |
-| order_facts, ad_spend_facts, attribution_links | Khóa đơn theo org, kết nối, shop, mã đơn. Khóa chi theo nguồn, tài khoản, ngày, mức chi tiết và định danh dòng ổn định. Mỗi đơn có tối đa một liên kết được chọn trong một phiên bản quy tắc |
+| order_facts, ad_spend_facts, attribution_links | Khóa đơn theo org, nguồn logic ổn định, shop, mã đơn. Khóa chi theo nguồn, tài khoản, ngày, mức chi tiết và định danh dòng ổn định. Mỗi đơn có tối đa một liên kết được chọn trong một phiên bản quy tắc |
 | report_snapshots, report_rows, policies | Phiên bản bất biến, kỳ, nguồn, mức chi tiết, độ đầy đủ, tiền tệ, phiên bản công thức, liên kết bản thay thế |
 | recommendations, decisions, tasks, task_events | Số phiên bản, hạn duyệt, bằng chứng, người xử lý, một quyết định cuối cho mỗi đề xuất và tối đa một việc gốc |
 | schedules, jobs, outbox, deliveries | Khóa duy nhất theo org, lịch và lần chạy. Khóa phát theo sự kiện, người nhận và kênh |
@@ -83,11 +83,11 @@ Mỗi giao dịch xác nhận thành viên trước khi đặt ngữ cảnh doan
 
 ## 5. Hợp đồng API nội bộ dự kiến
 
-Tiền truyền dạng chuỗi thập phân và mã tiền tệ. Thời gian lưu UTC, trường ngày nghiệp vụ riêng. Mọi API dưới /api/v1/orgs/{orgId} kiểm tra phiên, thành viên, quyền và gói. API trả requestId để đối chiếu lỗi.
+Tiền truyền dạng chuỗi thập phân và mã tiền tệ. Thời gian lưu UTC, trường ngày nghiệp vụ riêng. API nghiệp vụ dưới /api/v1/orgs/{orgId} kiểm tra phiên, thành viên, quyền và gói. API trả requestId để đối chiếu lỗi.
 
 | API | Nội dung |
 |---|---|
-| GET /reports | Nhận from, to, timezone, shopIds, groupBy, source, cursor. Trả snapshotId, asOf, completeness, totals, rows, unmatched, nextCursor |
+| GET /reports | Nhận from, to, timezone, shopIds, groupBy, source, filters, sort, pageSize, snapshotId, cursor. Trả snapshotId, asOf, completeness, totals, rows, unmatched, nextCursor |
 | POST /imports và POST /imports/{id}/commit | Tải tệp vào vùng tạm, trả lỗi theo dòng. Xác nhận theo checksum và phiên bản đã xem trước |
 | POST /connections/{id}/sync và GET /jobs/{id} | Yêu cầu đồng bộ trả 202 và jobId. Xem tiến độ, lỗi và thời gian thử lại |
 | GET /reviews và POST /reviews/{id}/decisions | Quyết định gồm action, version, snapshotId, assigneeId, dueAt, reason. Gửi Idempotency-Key cho mọi thao tác ghi có tác động |
@@ -95,7 +95,9 @@ Tiền truyền dạng chuỗi thập phân và mã tiền tệ. Thời gian lư
 | POST /assistant/runs và GET /assistant/runs/{id}/events | Tạo lần hỏi và nhận sự kiện SSE có số thứ tự, kết quả có liên kết đến snapshot, trạng thái hoặc lỗi |
 | POST /schedules và GET /audit | Tạo lịch theo múi giờ, tra cứu lịch sử có phân trang và giới hạn trường nhạy cảm |
 
-Khi duyệt, khóa bản ghi, kiểm tra quyền, hạn, phiên bản, tình trạng nguồn và người nhận. Ghi quyết định, việc, nhật ký và outbox trong một giao dịch. Khóa chống trùng gắn doanh nghiệp, người thực hiện, thao tác và dấu vân tay nội dung. Gửi lại cùng nội dung trả cùng kết quả. Đổi nội dung cùng khóa hoặc xung đột phiên bản trả 409. Quy ước khác gồm 401 phiên hết hạn, 403 thiếu quyền, 404 ngoài phạm vi, 422 dữ liệu sai, 429 quá hạn mức và 503 nguồn tạm lỗi.
+Khi duyệt giao việc, khóa bản ghi, kiểm tra quyền, hạn, phiên bản, tình trạng nguồn và người nhận. Ghi quyết định, việc, nhật ký và outbox trong một giao dịch. Khóa chống trùng gắn doanh nghiệp, người thực hiện, phương thức, đối tượng và Idempotency-Key. Lưu dấu vân tay nội dung để so sánh, không đưa dấu đó vào khóa duy nhất. Gửi lại cùng nội dung trả cùng kết quả. Đổi nội dung cùng khóa hoặc xung đột phiên bản trả 409. Quy ước khác gồm 401 phiên hết hạn, 403 thiếu quyền, 404 ngoài phạm vi, 422 dữ liệu sai, 429 quá hạn mức và 503 nguồn tạm lỗi.
+
+Chi tiết về [kiểm tra quyền](19-access-lifecycle.md) và [chốt snapshot, chống trùng, xử lý xung đột](20-data-decisions.md) áp dụng cho cả UI và worker.
 
 ## 6. AI và kiểm soát chi phí
 
@@ -106,6 +108,7 @@ Khi duyệt, khóa bản ghi, kiểm tra quyền, hạn, phiên bản, tình tr�
 5. Ghi số token, model, công cụ, thời lượng và chi phí. Giới hạn lượt gọi, thời gian và số bước. Hết ngân sách thì dừng AI, giải phóng phần giữ dư, tiếp tục cảnh báo bằng quy tắc. Không tự chuyển sang nhà cung cấp khác khi khách chưa duyệt.
 
 Bộ kiểm thử AI cần câu hỏi tiếng Việt có và không dấu, thiếu kỳ, yêu cầu vượt quyền, dữ liệu thiếu, nguồn mâu thuẫn, tên camp chứa chỉ dẫn sai, khách yêu cầu tắt camp và trường hợp hết hạn mức. Mọi số liệu hiển thị phải truy ngược được. Bất kỳ lộ dữ liệu chéo doanh nghiệp hoặc thao tác trái quyền nào đều chặn phát hành.
+
 ## 7. Hợp đồng bổ sung cho phòng marketing
 
 Các tài nguyên sau cũng nằm trong /api/v1/orgs/{orgId}. Thao tác tạo, duyệt, bàn giao và kích hoạt dùng khóa chống trùng. Thao tác sửa kiểm tra version. Mã định danh do máy chủ cấp.

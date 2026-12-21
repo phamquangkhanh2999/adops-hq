@@ -29,6 +29,8 @@ Mỗi thành viên có một vai trò theo doanh nghiệp và danh sách shop ho
 
 Khi một người thuộc hai doanh nghiệp, chuyển doanh nghiệp phải đóng luồng chat, bỏ lựa chọn cũ và kiểm tra quyền lại. Nếu người được giao nghỉ việc, đưa việc đang mở về hàng đợi của trưởng nhóm. Không cho xóa chủ sở hữu cuối cùng.
 
+Xem [ma trận quyền và quy trình thu hồi](19-access-lifecycle.md). Trưởng nhóm có quyền duyệt không đồng nghĩa có quyền tự duyệt. Khi thiếu người thứ hai, giữ nháp và chuyển lên người có quyền độc lập.
+
 ## 3. Màn hình và tiêu chí hành vi
 
 | Màn hình | Nội dung và thao tác chính | Tình huống cần xử lý |
@@ -58,7 +60,7 @@ Trên điện thoại, ưu tiên việc cần duyệt, dấu thời gian và nú
 
 Không lấy trung bình tỷ lệ của từng dòng. Làm tròn để hiển thị sau khi cộng. So ngưỡng trên số chưa làm tròn. Khi hiển thị có thể gây nhầm tại biên, cho xem thêm chữ số. Khoảng ngày tính theo múi giờ nguồn đã chốt. Khi gộp nhiều shop khác múi giờ, phải chọn quy tắc quy đổi hoặc hiển thị riêng.
 
-**Chính sách mặc định để review.** Cảnh báo CPQC khi vượt 30%. Nếu chi từ 500.000 đồng và doanh thu bằng 0, tạo cảnh báo riêng sau khi đủ dữ liệu và qua thời gian chờ ghi nhận đơn. Đây là cấu hình khởi điểm, khách cần xác nhận mức chi tối thiểu, độ trễ và ngoại lệ theo thị trường. Khách chưa xác nhận thì chỉ xem báo cáo. Không khuyến nghị tắt quảng cáo chỉ dựa vào một tỷ lệ.
+**Ví dụ chính sách để review.** Cảnh báo CPQC khi vượt 30% và đạt sàn chi đã cấu hình. Nếu chi từ 500.000 đồng và doanh thu bằng 0, tạo cảnh báo riêng sau khi đủ dữ liệu và qua thời gian chờ ghi nhận đơn. Đây là cấu hình khởi điểm, khách cần xác nhận mức chi tối thiểu, độ trễ và ngoại lệ theo thị trường. Khách chưa xác nhận thì chỉ xem báo cáo. Không khuyến nghị tắt quảng cáo chỉ dựa vào một tỷ lệ.
 
 ## 5. Điều phối và trách nhiệm
 

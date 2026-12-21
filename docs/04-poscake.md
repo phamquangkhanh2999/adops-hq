@@ -54,6 +54,7 @@ Dữ liệu chưa có ______ · Việc cần bổ sung ______ · Người chịu
 **Kết quả buổi trao đổi** — [ ] Có đủ thông tin để báo giá · [ ] Cần kiểm tra nguồn · [ ] Tạm dừng
 
 Đại diện doanh nghiệp ______ · Đại diện nhà cung cấp ______ · Ngày hẹn tiếp theo ______
+
 ## 5. Quan sát một ca chạy ads
 
 Đề nghị nhân viên trình bày một trường hợp đã ẩn thông tin người mua. Ghi lại từng bước, thời gian thực và nguồn phải mở. Không cần cấp quyền quảng cáo để trả lời khảo sát.
@@ -71,3 +72,17 @@ Dữ liệu chưa có ______ · Việc cần bổ sung ______ · Người chịu
 | Ca sau nhận việc qua đâu, dấu hiệu nào cho biết việc đã được xử lý? | |
 
 Chọn một việc để đo trước và sau ______ · Số phút hiện tại ______ · Sai sót gần nhất ______ · Người xác nhận kết quả ______
+
+## 6. Xác nhận phạm vi mở dịch vụ
+
+| Nội dung | Lựa chọn, người phụ trách và ngày chốt |
+|---|---|
+| Ai quản lý lời mời, ai thay khi mất quyền và ai được duyệt độc lập? | |
+| Nếu chi nhân viên khai khác số công ty xác nhận, báo cáo nào được ưu tiên? Khoản nào đã gồm phí? | |
+| Một nhân viên chạy hai shop có tách chi từng shop được không? Nếu không, ai được xem số tổng? | |
+| Múi giờ, kỳ ghi nhận, cách làm tròn, ngày chốt và khoảng thời gian sửa đơn hoàn là gì? | |
+| Ai được xuất, dữ liệu lưu bao lâu, khi ngừng dịch vụ cần bàn giao và xóa lúc nào? | |
+| Nếu chưa cho phép gửi dữ liệu cho nhà cung cấp AI, khách có chấp nhận báo cáo và giao việc theo quy tắc không? | |
+| Khi báo cáo sai, ai có quyền dừng, giờ hỗ trợ, thời gian phản hồi và người ký mở lại? | |
+
+Đánh dấu từng mục đã xác nhận, còn thiếu hoặc ngoài hợp đồng. Chỉ gửi thông tin được phép qua kênh đã thống nhất. Không điền mật khẩu hay mã kết nối vào phiếu.

@@ -75,3 +75,17 @@ Theo dõi lỗi API, độ trễ, tuổi hàng đợi, số dòng sai, độ đ�
 Đề xuất đối chiếu 30 ngày lịch sử và tối thiểu 7 ngày vận hành song song, gồm ngày không có đơn, ngày hoàn và một lần sửa chi phí. Nếu thiếu trường hợp thực, dùng dữ liệu kiểm thử cách ly. Ghi báo cáo nguồn, mốc chốt, chênh lệch, người giải quyết và chữ ký. Không bật cho khách khác chỉ dựa vào kết quả của một doanh nghiệp.
 
 Khi khách rời dịch vụ, xác minh người yêu cầu, dừng lịch và tính phí, xuất dữ liệu đúng phạm vi, xác nhận khách nhận được, thu hồi bí mật, phiên và quyền hỗ trợ. Xóa dữ liệu hoạt động và tệp theo thời hạn đã ký, ghi thời hạn hết hiệu lực của bản sao lưu và áp dụng lại danh sách xóa nếu phải khôi phục. Bàn giao biên bản hoàn tất.
+
+## 7. Điều kiện trực dịch vụ D10
+
+Điền mức phục vụ theo từng hợp đồng. Đồng hồ tính từ lúc hệ thống giám sát phát hiện hoặc khách báo, lấy mốc sớm hơn. Tách thời gian xác nhận tiếp nhận, khoanh vùng, cập nhật tiếp theo và khôi phục. Không hứa thời gian phục hồi của nguồn ngoài do khách kiểm soát.
+
+| Mức | Ví dụ | Việc cần làm và đầu mối |
+|---|---|---|
+| S1 | Sai quyền giữa hai doanh nghiệp, phát lệnh trái phép, mất dữ liệu | Người trực cô lập ngay, báo phụ trách sự cố và chủ dữ liệu theo kênh thỏa thuận. Giữ bằng chứng, chặn mở rộng |
+| S2 | Báo cáo sai trong một shop, nhiều người không đăng nhập được, lô kẹt quá hạn | Phụ trách tích hợp khóa phần sai, hướng dẫn dùng nguồn gốc, xác định mốc cập nhật kế tiếp |
+| S3 | Một bản xuất lỗi, hướng dẫn vận hành hoặc sai trình bày | Hỗ trợ ghi phiếu, tái hiện với dữ liệu đã lọc và xác nhận lại sau sửa |
+
+D10 phải ghi khung giờ và múi giờ trực, người chính, dự phòng, số phút tối đa để phản hồi từng mức, chu kỳ cập nhật, quyền tạm dừng và người mở lại. Nếu khách yêu cầu trực ngoài giờ mà chưa bố trí người, ghi rõ giới hạn trước khi ký.
+
+**Đo mục tiêu** — Độ sẵn sàng tháng = số phút phục vụ thành công / số phút thuộc cửa sổ cam kết × 100. Thống nhất điểm đo, cách xử lý bảo trì và trường hợp đọc được dữ liệu cũ. Báo cáo sẵn sàng và độ mới nguồn là hai chỉ số riêng. RPO đo khoảng thời gian giữa giao dịch cuối trước sự cố và giao dịch cuối phục hồi được. RTO đo từ mốc sự cố đến lúc luồng đọc, quyền và số đối chứng được kiểm tra đạt. Lưu bằng chứng chạy theo [21](21-release-review.md).

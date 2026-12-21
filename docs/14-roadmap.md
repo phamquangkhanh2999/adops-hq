@@ -7,19 +7,19 @@
 
 | ID | Việc bàn giao | Phụ thuộc | Người chịu trách nhiệm và bằng chứng đạt |
 |---|---|---|---|
-| P01 | Chốt D1–D7, quy trình hiện tại, vai trò, tiêu chí mua | Phiếu 04 | Chủ sản phẩm có biên bản, xác nhận phần chưa bán |
-| P02 | Hợp đồng nguồn, định nghĩa công thức, quyền sử dụng dữ liệu | P01 | Dữ liệu và đại diện khách chạy tay bộ 10 và 18, chốt báo cáo đối chứng |
+| P01 | Chốt D1–D3 và D6, ghi chủ sở hữu và hạn của D4–D5, D7–D10 | Phiếu 04 và tài liệu 21 | Chủ sản phẩm có biên bản, xác nhận phần chưa bán |
+| P02 | Hợp đồng nguồn, định nghĩa công thức, quyền sử dụng dữ liệu | P01 | Dữ liệu chốt D9 với khách trước khi nhận dữ liệu thật. Nhóm kỹ thuật và đại diện khách đối chiếu ví dụ ở tài liệu 10 và 18, chốt báo cáo đối chứng |
 | P03 | Kho ứng dụng, CI, môi trường riêng, OpenAPI, migration và log | P01 | Kỹ thuật chứng minh có thể tạo mới môi trường, khôi phục và quay lại phiên bản trước |
 | P04 | Tổ chức, shop, thành viên, gói, phiên, audit, chính sách RLS | P03 | Backend và QA dùng hai doanh nghiệp, một thành viên kiêm nhiệm, kiểm tra cả API và worker |
 | P05 | Giao diện khung, điều hướng, trạng thái và phân quyền | P03–P04 | Frontend kiểm tra đổi doanh nghiệp không giữ số liệu cũ, dùng được trên điện thoại |
 | P06 | Nhập tệp và bộ kết nối đã chốt, chuẩn hóa, đối soát, snapshot | P02, P04 | Dữ liệu chạy lô lặp, lô sai và sửa đơn muộn, đối chiếu báo cáo gốc |
-| P07 | Bảng điều hành, báo cáo và truy vết | P05–P06 | QA xác nhận U01, U02, M01–M05 và báo cáo thiếu nguồn |
-| P08 | Kế hoạch, checklist, ca, giao việc, phê duyệt và lịch | P07 | Marketing diễn tập MB01–MB06 theo khả năng R1, U03–U05, U08 và A01–A05 |
-| P09 | Kho kiến thức, công cụ AI, SSE, ngân sách và giới hạn | P04, P07, P08 | QA chạy bộ 07, V01–V06, U06–U07, kiểm tra tắt AI vẫn dùng được |
+| P07 | Bảng điều hành, báo cáo và truy vết | P05–P06 | QA xác nhận U01, U02, M01–M05, C01–C04, C07 và báo cáo thiếu nguồn |
+| P08 | Kế hoạch, checklist, ca, giao việc, phê duyệt và lịch | P07 | Marketing diễn tập MB01–MB06 theo khả năng R1, U03–U05, U08, A01–A05, A08, C05–C06, C08 |
+| P09 | Kho kiến thức, công cụ AI, SSE, ngân sách và giới hạn | P04, P07, P08 | QA chạy bộ 07, G01–G03, G07, V01–V06, U06–U07, kiểm tra tắt AI vẫn dùng được |
 | P10 | Kích hoạt gói, đối soát sử dụng, hỗ trợ, xuất và xóa | P04, P09 | Vận hành diễn tập một kỳ hóa đơn và kết thúc dịch vụ |
-| P11 | Kiểm thử tải, khôi phục, kiểm tra quyền, chạy song song | P08–P10 | Kỹ thuật và khách ký biên bản theo 03, danh sách sai lệch đã đóng |
+| P11 | Kiểm thử tải, khôi phục, kiểm tra quyền, chạy song song | P08–P10 | Chốt D10, chạy I01–I06 và kịch bản 21. Kỹ thuật và khách ký biên bản theo 03, danh sách sai lệch đã đóng |
 
-MB04 là bài tính R2. R1 chỉ cần chứng minh không hiện theo giờ khi thiếu nguồn. V01–V02 có thể chạy với dữ liệu hợp đồng tổng hợp, không dùng kết quả này để khẳng định đã kết nối Meta.
+P02 có thể dùng mẫu giả lập để chuẩn bị P06. D8 phải chốt trước khi kích hoạt tài khoản khách. P09 kiểm tra chế độ tắt bằng dữ liệu giả lập nếu chưa duyệt D7. Trạng thái đó không đủ nghiệm thu tính năng AI. Nếu khách chưa bật AI, nghiệm thu riêng luồng quy tắc theo hợp đồng và đánh dấu phần AI chưa đạt nghiệm thu thực tế. MB04 là bài tính R2. R1 chỉ cần chứng minh không hiện theo giờ khi thiếu nguồn. V01–V02 có thể chạy với dữ liệu hợp đồng tổng hợp, không dùng kết quả này để khẳng định đã kết nối Meta.
 
 ## 2. Lát cắt đầu tiên sau khi duyệt
 

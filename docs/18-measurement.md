@@ -66,7 +66,7 @@ Ví dụ riêng, doanh thu thuần 24 triệu, tổng chi phí biến đổi ngo
 
 ## 4. Đánh giá có nên tiếp tục chạy
 
-Áp dụng theo thứ tự và dừng ở điều kiện đầu tiên chặn kết luận. Ngưỡng phải được chủ shop duyệt cho từng sản phẩm, thị trường và mục tiêu. Không dùng một ngưỡng chung để đánh giá nhân viên.
+Luôn xét [A08](08-automation.md) độc lập theo nguồn chi. Với nhận định về hiệu quả chuyển đổi, xét theo thứ tự và dừng ở điều kiện đầu tiên chặn kết luận. Ngưỡng phải được chủ shop duyệt cho từng sản phẩm, thị trường và mục tiêu. Không dùng một ngưỡng chung để đánh giá nhân viên.
 
 | Ưu tiên | Dấu hiệu | Kết luận được phép | Hành động |
 |---|---|---|---|

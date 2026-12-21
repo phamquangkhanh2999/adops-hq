@@ -40,7 +40,7 @@ Mọi đường dẫn dưới đây nằm trong /w/$orgId. Header cố định g
 
 - ConfigProvider đặt tiếng Việt, token màu và cỡ chữ. Form + DatePicker cho kỳ, Select có tìm kiếm cho shop trong quyền, Table dùng ID ổn định, Tooltip mở giải thích và Drawer xem nguồn. Dùng Alert có chữ cho dữ liệu trễ. Modal cần đưa focus về nút ban đầu sau khi đóng.
 - Router xác thực search params từ đường dẫn trước khi truy vấn. Ví dụ /w/T1/reports?from=2026-12-01&to=2026-12-20&groupBy=owner. Quy ước ngày cuối bao gồm cả ngày trên giao diện. Backend đổi thành khoảng nửa mở kết thúc đầu ngày kế tiếp theo múi giờ nghiệp vụ.
-- Query dùng khóa ở [02](02-engineering.md). Chuyển bộ lọc đặt lại con trỏ và hủy yêu cầu cũ. Khi thêm quyết định tải lại review, số đếm và việc liên quan. Không gửi trùng từ loader và component. Báo cáo cũ chỉ được giữ trong khi làm mới nếu đúng phạm vi.
+- Query dùng khóa ở [02](02-engineering.md). Chuyển bộ lọc đặt lại con trỏ và hủy yêu cầu cũ. Khi thêm quyết định tải lại review, số đếm và việc liên quan. Không gửi trùng từ loader và component. Bảng báo cáo dùng nút Trước và Tiếp theo cursor trên cùng snapshot. Không nhảy đến trang tùy ý. Đổi bộ lọc hoặc cỡ trang xóa lịch sử cursor. Không ghi cursor vào URL chia sẻ. Báo cáo cũ chỉ được giữ trong khi làm mới nếu đúng phạm vi.
 - Tác vụ dài như export hoặc import hiện trạng thái công việc. Khi người dùng trở lại, đọc trạng thái từ server. Không giữ tệp nhạy cảm trong localStorage. Khi xuất, hiển thị bộ lọc và số dòng trước khi xác nhận.
 
 ## 4. Trạng thái và thông báo
@@ -56,3 +56,16 @@ Mọi đường dẫn dưới đây nằm trong /w/$orgId. Header cố định g
 | Phiên bản đã đổi | Số liệu đã thay đổi sau khi bạn mở đề xuất | Xem thay đổi và duyệt lại |
 
 Kiểm thử ở chiều rộng 360, 768 và 1440 px. Kiểm tra bàn phím, phóng to 200%, nhãn trình đọc màn hình, tên tiếng Việt và tiếng Thái dài, tiền từ 0 đến hàng tỷ, phiên hết hạn giữa lúc duyệt, bấm quay lại, mạng chậm và hai tab mở khác doanh nghiệp. Kiểm tra số đếm theo đúng quyền ở cả menu, thẻ và danh sách.
+
+## 5. Màn hình truy cập và khôi phục R1
+
+| Màn hình | Trạng thái cần thiết | Điều kiện nghiệm thu |
+|---|---|---|
+| Đăng nhập và MFA | Đang xử lý, thông tin sai, yêu cầu bước tiếp, phiên hết hạn | Không tiết lộ tổ chức của email chưa xác thực. Sau đăng nhập kiểm tra lại quyền liên kết đích |
+| Nhận lời mời | Hợp lệ, hết hạn, sai tài khoản, đã dùng, hết ghế | Không tự thêm thành viên khi bấm liên kết. Người nhận xác nhận sau khi xác thực |
+| Quên và đặt lại mật khẩu | Đã nhận yêu cầu, mã hết hạn, hoàn tất | Không hiển thị email có tồn tại hay không. Quay về đăng nhập và thu hồi phiên cũ |
+| Thiết lập lần đầu | Chọn múi giờ, shop, nguồn, người trực, xem trước báo cáo | Khi dữ liệu thiếu, hiện checklist còn thiếu và người phụ trách |
+| Chế độ chưa bật AI | Báo cáo cố định, mẫu giao việc, bàn giao thủ công | Không hiện chat như đang hoạt động, không gọi mô hình |
+| Mất quyền giữa phiên | Dừng luồng, xóa nội dung cũ, trở về danh sách được phép | Không tự gửi lại quyết định khi người dùng đăng nhập lại |
+
+Đặc tả quyền và bài kiểm thử [I01–I06](19-access-lifecycle.md) áp dụng cho các màn hình này.

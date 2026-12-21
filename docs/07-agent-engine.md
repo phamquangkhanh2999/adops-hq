@@ -43,7 +43,7 @@ Không cung cấp công cụ duyệt, thay đổi vai trò, gửi tin ra ngoài 
 }
 ```
 
-Các giá trị facts được server lấy lại từ s-21. Nếu mô hình trả ref không tồn tại, UI chỉ hiển thị bảng gốc và mã cảnh báo đã xác thực. Chi tiết truy cập lại phải kiểm tra quyền trên chính snapshot.
+Các mã kết thúc thành công dạng succeeded có thể kèm đề nghị cần người duyệt. Đây là trạng thái trả lời, không phải trạng thái phê duyệt. Các giá trị facts được server lấy lại từ s-21. Nếu mô hình trả ref không tồn tại, UI chỉ hiển thị bảng gốc và mã cảnh báo đã xác thực. Chi tiết truy cập lại phải kiểm tra quyền trên chính snapshot.
 
 ## 3. Trạng thái, giới hạn và khôi phục
 
@@ -61,3 +61,9 @@ SSE gửi eventId tăng dần trong run, các loại queued, step, facts_ready, 
 ## 4. Bộ đánh giá trước đổi model hoặc prompt
 
 Duy trì tối thiểu 30 tình huống tổng hợp có đáp án, gồm 10 câu báo cáo, 5 so sánh, 5 thiếu dữ liệu, 5 quyền và 5 lỗi nhà cung cấp. Mỗi mẫu ghi phạm vi, ảnh chụp số liệu, công cụ cho phép, mã kết quả và điều cấm. Chạy ba lượt mỗi mẫu để đo độ biến động. Chặn phát hành khi có sai số hiển thị, lộ quyền hoặc tác dụng phụ. Đề xuất tối thiểu 90% đúng ý định và đúng công cụ, so p95 độ trễ và chi phí với bản đang dùng. Giữ phiên bản trước để quay lại khi suy giảm.
+
+## 5. Khi khách chưa bật AI hoặc tạm ngừng dịch vụ mô hình
+
+Trước mọi yêu cầu, kiểm tra cờ doanh nghiệp, quyền người dùng, nhà cung cấp được duyệt, trạng thái dịch vụ và quota. Khi không được phép, không tạo khoản giữ, không gửi prompt hoặc tài liệu ra ngoài, không tự chuyển model. Giao diện thay ô hỏi tự do bằng lựa chọn báo cáo có sẵn theo ngày, cảnh báo, công việc và mẫu bàn giao điền tay. Không gắn tên AI cho văn bản do quy tắc sinh ra.
+
+Phân biệt FEATURE_DISABLED, PROVIDER_UNAVAILABLE và BUDGET_EXHAUSTED với lỗi mất quyền. Lỗi quyền không được hiển thị dữ liệu thay thế. Khi đã gửi yêu cầu rồi mới thu hồi, chặn bước tiếp theo, đánh dấu cần đối soát chi đã phát sinh, không dùng câu trả lời đến muộn. QA ghi riêng kết quả luồng cơ bản và luồng có mô hình.
